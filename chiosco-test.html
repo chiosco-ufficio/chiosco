@@ -271,6 +271,27 @@ body.hzoom .user:hover{transform:scale(1.05);position:relative;z-index:5;box-sha
 .av-pinbox p{margin:0;font-size:.92rem;line-height:1.45}
 .av-pinbox .pin-in{max-width:150px;font-size:1.3rem}
 .av-pinrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.user .sub-l button.btn{padding:2px 6px!important;min-height:24px!important;font-size:.68rem!important;gap:3px!important;border-radius:7px!important;flex:none!important}
+.user .sub-l{gap:4px!important;flex-wrap:nowrap}
+.user .sub-l button.btn svg{width:12px!important;height:12px!important}
+.sub-l .acb{background:#FFF3CF;border-color:#E0B84A;color:#7A5A00}
+.sub-l .acb.on{background:#D7F5DD;border-color:#7CC38D;color:#17692C}
+.sub-l .acb.free{background:#E3F1FF;border-color:#8DBBE8;color:#17508C}
+.acl{font-size:.8rem;margin-left:6px;line-height:1;cursor:default;opacity:.85}.acl.open{opacity:1}
+.ac-lab{font-weight:700;margin-top:6px}
+.ac-h{margin:10px 0 2px;font-weight:700}
+.ac-list{margin:0;padding-left:20px;line-height:1.55}
+.ac-keep{margin:8px 0 0;color:var(--muted);font-size:.88rem;line-height:1.45}
+.ac-res{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;margin-top:6px}
+.ac-opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:6px 10px;min-height:44px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;font:inherit;cursor:pointer}
+.ac-opt:hover{border-color:var(--muted)}
+.ac-opt .bd-face,.ac-who .bd-face{width:30px;height:30px;flex:none;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.ac-nm{flex:1;min-width:0;font-weight:600;overflow-wrap:anywhere}
+.ac-tag{font-size:.74rem;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.ac-tag.on{background:#D7F5DD;border-color:#9AD6A8;color:#17692C}
+.ac-who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.ac-form{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.ac-form .pin-in{max-width:170px;font-size:1.3rem}
 .av-hbtns{display:flex;flex-wrap:wrap;gap:8px}
 #av-lock.on{border-color:#2E7D32;color:#2E7D32;font-weight:700}
 .avp-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface-2)}
@@ -1729,6 +1750,7 @@ svg.brand-logo{width:auto;background:none;filter:drop-shadow(0 .06em .07em rgba(
     try { localStorage.setItem('chiosco-lang', l); } catch (e) {}
     fmt = new Intl.NumberFormat(locale(), {style: 'currency', currency: 'EUR'});
     applyStatic();
+    if (typeof acNavPaint === 'function') acNavPaint();
     render();
     if (typeof tickerUpdate === 'function') tickerUpdate();
     if (modal && (modal.section || modal.rerender)) {
@@ -1847,7 +1869,7 @@ svg.brand-logo{width:auto;background:none;filter:drop-shadow(0 .06em .07em rgba(
     return '<article class="user' + (neg ? ' is-neg' : low ? ' is-low' : '') + (hi ? ' hi' : '') + (MEDALS_ON ? ' hasmc' : '') + (AVATAR ? ' hasav' : '') + (AVATAR && avWide(u.avatar) ? ' wp' : '') + (BOARDS && neg ? ' rdx' : gcOn(u) ? ' gcx' + (gcFx.has(u.id) ? ' gcfx' : '') : '') + '">' + (gcOn(u) ? gcBadgeHTML() : '') + avBtn(u) +
       '<div class="u-left">' + medalCaseHTML(u) + '<div class="u-id"><h2 class="u-name"><span>' + esc(u.name) + '</span>' + (BOARDS ? podiumSpan(u, podRanks) : '') + badgeHTML(u) + '</h2>' +
       '<button class="floor" type="button" data-act="floor" data-id="' + id + '" title="' + esc(t('floorChange')) + '" aria-label="' + esc(t('floorAria', {name: u.name, floor})) + '"' + busy + '>' + esc(floor) + '</button>' + (u.lastAt ? '<span class="last">' + esc(lastText(u.lastAt)) + '</span>' : '') + '</div>' +
-      '<div class="sub-l">' + (AVATAR ? '<button class="btn ghost" type="button" data-act="avatar" data-id="' + id + '">' + (AVPIN && u.avPin ? ICON.lock : ICON.pencil) + esc(avT().editBtn) + '</button>' : '') + '<button class="btn ghost" type="button" data-act="history" data-id="' + id + '">' + ICON.clock + esc(t('history')) + '</button>' + '<button class="btn ghost" type="button" data-act="undo" data-id="' + id + '"' + busy + '>' + ICON.undo + esc(t('undoLast')) + '</button>' + '</div></div><div class="u-mid"><div class="u-money"><span class="bal' + (neg ? ' neg' : low ? ' low' : '') + '"><span>' + esc(eur(bal)) + '</span>' + (neg ? ICON.alert + '<span class="sr">' + esc(t('negBal')) + '</span>' : '') + '</span>' + (u.prize > 0 ? '<span class="stars-row">' + (gold > 0 ? starsHTML(gold) : '') + prizeHTML(u.prize) + '</span>' : starsHTML(gold)) + (neg ? '<span class="chip-st debt' + (hi ? ' hi' : '') + '">' + ICON.alert + esc(t(hi ? 'debtHi' : 'debtBal')) + '</span>' : low ? '<span class="chip-st low">' + ICON.alert + esc(t(bal === 0 ? 'zeroBal' : 'lowBal')) + '</span>' : '') + '</div>' +
+      '<div class="sub-l">' + (AVATAR ? '<button class="btn ghost" type="button" data-act="avatar" data-id="' + id + '">' + (AVPIN && u.avPin ? ICON.lock : ICON.pencil) + esc(avT().editBtn) + '</button>' : '') + '<button class="btn ghost" type="button" data-act="history" data-id="' + id + '">' + ICON.clock + esc(t('history')) + '</button>' + '<button class="btn ghost" type="button" data-act="undo" data-id="' + id + '"' + busy + '>' + ICON.undo + esc(t('undoLast')) + '</button>' + acBtn(u) + '</div></div><div class="u-mid"><div class="u-money"><span class="bal' + (neg ? ' neg' : low ? ' low' : '') + '"><span>' + esc(eur(bal)) + '</span>' + (neg ? ICON.alert + '<span class="sr">' + esc(t('negBal')) + '</span>' : '') + '</span>' + (u.prize > 0 ? '<span class="stars-row">' + (gold > 0 ? starsHTML(gold) : '') + prizeHTML(u.prize) + '</span>' : starsHTML(gold)) + (neg ? '<span class="chip-st debt' + (hi ? ' hi' : '') + '">' + ICON.alert + esc(t(hi ? 'debtHi' : 'debtBal')) + '</span>' : low ? '<span class="chip-st low">' + ICON.alert + esc(t(bal === 0 ? 'zeroBal' : 'lowBal')) + '</span>' : '') + '</div>' +
       '<div class="buy">' +
         '<div class="cgrp"><label class="qty"><span aria-hidden="true">×</span><select data-act="qty" data-id="' + id + '" aria-label="' + esc(t('qtyAria')) + '"' + busy + '>' + Array.from({length: 10}, (_, i) => '<option value="' + (i + 1) + '"' + ((qtyMap.get(u.id) || 1) === i + 1 ? ' selected' : '') + '>' + (i + 1) + '</option>').join('') + '</select></label>' +
         '<button class="btn primary wide" type="button" data-act="consume" data-id="' + id + '"' + busy + '>' + consumeInner(u, qtyMap.get(u.id) || 1) + '</button></div>' +
@@ -2478,6 +2500,18 @@ svg.brand-logo{width:auto;background:none;filter:drop-shadow(0 .06em .07em rgba(
   const FIN = true;   // Bilancio online: in prova solo in area test
   const BAK_HIST = true;   // storico backup + promemoria mensile: in prova solo in area test
   const AVPIN = true;   // blocco avatar con PIN personale: in prova solo in area test
+  const ACCPIN = true;   // protezione account: lo stesso PIN protegge consumi, ricariche, annulla, nome/filiale e avatar (in prova solo in area test)
+  const ACC_MS = 30000;   // dopo il PIN il profilo resta sbloccato 30 secondi
+  const acUnl = {}, acTm = {};
+  const acOn = u => !!(ACCPIN && u && u.avPin);
+  const acNeed = id => { const u = users.get(id); return acOn(u) && !(acUnl[id] > Date.now()); };
+  function acOpenFor(id) { acUnl[id] = Date.now() + ACC_MS; clearTimeout(acTm[id]); acTm[id] = setTimeout(() => { render(); }, ACC_MS + 150); render(); }
+  function acClose(id) { delete acUnl[id]; clearTimeout(acTm[id]); }
+  function acGuard(id, fn) { if (!acNeed(id)) { fn(); return; } openAvPin(id, fn); }
+  const LK_OPEN = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg>';
+  const LK_SHUT = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const acBtn = u => { if (!ACCPIN) return ''; const on = !!u.avPin, free = on && acUnl[u.id] > Date.now(), tip = on ? (free ? act('chipOpen') : act('chipLock')) : act('chipOff'); return '<button class="btn ghost acb' + (on ? ' on' : '') + (free ? ' free' : '') + '" type="button" data-act="acct" data-id="' + esc(u.id) + '" title="' + esc(tip) + '" aria-label="' + esc(act('title') + ': ' + tip) + '">' + (on ? LK_SHUT : LK_OPEN) + '</button>'; };
+  const acChip = u => !acOn(u) ? '' : (acUnl[u.id] > Date.now() ? '<span class="acl open" title="' + esc(act('chipOpen')) + '" aria-label="' + esc(act('chipOpen')) + '">\uD83D\uDD13</span>' : '<span class="acl" title="' + esc(act('chipLock')) + '" aria-label="' + esc(act('chipLock')) + '">\uD83D\uDD12</span>');
   const AVATAR = true;   // Avatar utenti: in prova solo in area test
   const NEWS_SUG = true;   // News + Suggerimenti: in prova solo in area test
   const DEBT_HI = true;   // funzione in prova: solo area test finché non approvata
@@ -2871,7 +2905,7 @@ svg.brand-logo{width:auto;background:none;filter:drop-shadow(0 .06em .07em rgba(
       '<div class="hist-wrap"><table class="hist"><thead><tr><th>' + esc(t('colDate')) + '</th><th>' + esc(t('colTime')) + '</th><th>' + esc(t('colAction')) + '</th></tr></thead><tbody id="h-body"><tr><td colspan="3">' + esc(t('loading')) + '</td></tr></tbody></table></div>' +
       '<div class="m-actions"><button class="btn ghost" type="button" id="h-undo" disabled>' + ICON.undo + esc(t('undoLastOp')) + '</button><button class="btn" type="button" data-close>' + esc(t('close')) + '</button></div>',
       {wide: true, onClose: () => { if (unsub) unsub(); }});
-    $('#h-undo', sheet).addEventListener('click', () => askUndo(id, true));
+    $('#h-undo', sheet).addEventListener('click', () => acGuard(id, () => askUndo(id, true)));
     unsub = db.doc('users/' + id).collection('tx').orderBy('ts', 'desc').limit(200).onSnapshot(snap => {
       const body = $('#h-body', sheet);
       if (!body) return;
@@ -3946,16 +3980,17 @@ function buildSecPdf(JsPDF, d, T) {
     if (!b || b.disabled) return;
     const id = b.dataset.id;
     switch (b.dataset.act) {
-      case 'consume': { const q = qtyMap.get(id) || 1; qtyMap.delete(id); lockOrder(); consume(id, q); break; }
-      case 'topup': openTopup(id); break;
-      case 'avatar': if (AVATAR) { if (inDebt(users.get(id))) toast(users.get(id).avatar ? (lang === 'en' ? 'Look locked: settle your debt to get your avatar back' : 'Look bloccato: salda il debito per riavere il tuo avatar') : (lang === 'en' ? 'Avatar unavailable: settle your debt to create one' : 'Avatar non disponibile: salda il debito per crearlo')); else if (AVPIN && users.get(id).avPin) openAvPin(id); else openAvatar(id); } break;
+      case 'consume': acGuard(id, () => { const q = qtyMap.get(id) || 1; qtyMap.delete(id); lockOrder(); consume(id, q); }); break;
+      case 'acct': openAcct(id); break;
+      case 'topup': acGuard(id, () => openTopup(id)); break;
+      case 'avatar': if (AVATAR) { if (inDebt(users.get(id))) toast(users.get(id).avatar ? (lang === 'en' ? 'Look locked: settle your debt to get your avatar back' : 'Look bloccato: salda il debito per riavere il tuo avatar') : (lang === 'en' ? 'Avatar unavailable: settle your debt to create one' : 'Avatar non disponibile: salda il debito per crearlo')); else acGuard(id, () => openAvatar(id)); } break;
       case 'history': openHistory(id); break;
       case 'medals': if (MEDALS_ON) openMedals(id); break;
-      case 'undo': askUndo(id, false); break;
+      case 'undo': acGuard(id, () => askUndo(id, false)); break;
       case 'remove': openRemove(id); break;
-      case 'rename': openRename(id); break;
+      case 'rename': acGuard(id, () => openRename(id)); break;
       case 'balance': openBalance(id); break;
-      case 'floor': openFloor(id); break;
+      case 'floor': acGuard(id, () => openFloor(id)); break;
       case 'new': openNewUser(b.dataset.prefill || ''); break;
     }
   });
@@ -3972,7 +4007,7 @@ function buildSecPdf(JsPDF, d, T) {
     const lb = e.target.closest('[data-lang]');
     if (lb) { setLang(lb.dataset.lang); return; }
     const sb = e.target.closest('[data-section]');
-    if (sb) { const sn = sb.dataset.section; if (sn === 'admin') openPin(); else if (sn === 'news' || sn === 'sug') openNS(sn, false); else if (sn === 'bacheca') { if (BACHECA) openBacheca(false); } else if (sn === 'boards') { if (BOARDS) openBoards(); } else openSection(sn); }
+    if (sb) { const sn = sb.dataset.section; if (sn === 'admin') openPin(); else if (sn === 'news' || sn === 'sug') openNS(sn, false); else if (sn === 'acct') { if (ACCPIN) openAcct(); } else if (sn === 'bacheca') { if (BACHECA) openBacheca(false); } else if (sn === 'boards') { if (BOARDS) openBoards(); } else openSection(sn); }
   });
 
   /* ---------- classifiche ---------- */
@@ -5803,22 +5838,22 @@ function buildSecPdf(JsPDF, d, T) {
   ];
   /* ---------- blocco avatar con PIN personale (area test) ---------- */
   const AVP = {
-    it: {btn: 'Proteggi il tuo avatar', prot: 'Avatar protetto', boxNew: 'Scegli un PIN di 4 cifre: da ora, per modificare il tuo avatar servirà questo PIN e nessun altro potrà cambiarlo. Se lo dimentichi, l’admin può sbloccarlo.', boxChg: 'Il tuo avatar è protetto con PIN. Puoi cambiarlo (inserendolo due volte) oppure rimuovere la protezione.',
+    it: {btn: 'Proteggi il tuo account', prot: 'Account protetto', boxNew: 'Scegli un PIN di 4 cifre: da ora servirà per consumi, ricariche, annullamenti, cambio nome o filiale e modifica dell’avatar. Se lo dimentichi, l’admin può sbloccarlo.', boxChg: 'Il tuo account è protetto con PIN. Puoi cambiarlo (inserendolo due volte) oppure rimuovere la protezione.',
       pin1: 'PIN (4 cifre)', pin2: 'Ripeti il PIN', save: 'Salva PIN', change: 'Cambia PIN', remove: 'Rimuovi protezione', fmt: 'Il PIN deve essere di 4 cifre.', mism: 'I due PIN non coincidono.',
-      saved: 'Avatar protetto: da ora serve il tuo PIN per modificarlo', removed: 'Protezione rimossa: avatar di nuovo aperto', askT: 'Avatar protetto', ask: 'Inserisci il PIN di {n} per modificare l’avatar.', wrong: 'PIN errato.', wait: 'Troppi tentativi: riprova tra {s} secondi.',
-      unlock: 'Sblocca', adm: 'Sei l’admin? Sblocca l’avatar', admDone: 'Avatar di {n} sbloccato: protezione rimossa', admCard: 'Avatar protetti', admText: 'Gli avatar bloccati con PIN dagli utenti: puoi sbloccarli e riportarli alla versione aperta.',
-      none: 'Nessun avatar protetto.', unlockBtn: 'Sblocca', unlockAll: 'Sblocca tutti', since: 'dal {d}', back: 'Indietro'},
-    en: {btn: 'Protect your avatar', prot: 'Avatar protected', boxNew: 'Choose a 4-digit PIN: from now on this PIN will be needed to edit your avatar, and nobody else can change it. If you forget it, the admin can unlock it.', boxChg: 'Your avatar is PIN-protected. You can change the PIN (enter it twice) or remove the protection.',
+      saved: 'Account protetto: da ora serve il tuo PIN per le operazioni (resta sbloccato 30 secondi)', removed: 'Protezione rimossa: account di nuovo aperto', askT: 'Account protetto', ask: 'Inserisci il PIN di {n} per continuare.', wrong: 'PIN errato.', wait: 'Troppi tentativi: riprova tra {s} secondi.',
+      unlock: 'Sblocca', adm: 'Sei l’admin? Sblocca l’account', admDone: 'Account di {n} sbloccato: protezione rimossa', admCard: 'Account protetti', admText: 'Gli account protetti con PIN dagli utenti: puoi sbloccarli e riportarli alla versione aperta.',
+      none: 'Nessun account protetto.', unlockBtn: 'Sblocca', unlockAll: 'Sblocca tutti', since: 'dal {d}', back: 'Indietro'},
+    en: {btn: 'Protect your account', prot: 'Account protected', boxNew: 'Choose a 4-digit PIN: from now on it will be needed for purchases, top-ups, undo, name or branch changes and avatar edits. If you forget it, the admin can unlock it.', boxChg: 'Your account is PIN-protected. You can change the PIN (enter it twice) or remove the protection.',
       pin1: 'PIN (4 digits)', pin2: 'Repeat PIN', save: 'Save PIN', change: 'Change PIN', remove: 'Remove protection', fmt: 'The PIN must be 4 digits.', mism: 'The two PINs do not match.',
-      saved: 'Avatar protected: your PIN is now needed to edit it', removed: 'Protection removed: avatar open again', askT: 'Protected avatar', ask: 'Enter {n}’s PIN to edit the avatar.', wrong: 'Wrong PIN.', wait: 'Too many attempts: try again in {s} seconds.',
-      unlock: 'Unlock', adm: 'Are you the admin? Unlock the avatar', admDone: '{n}’s avatar unlocked: protection removed', admCard: 'Protected avatars', admText: 'Avatars locked with a PIN by users: you can unlock them and bring them back to open.',
-      none: 'No protected avatars.', unlockBtn: 'Unlock', unlockAll: 'Unlock all', since: 'since {d}', back: 'Back'}
+      saved: 'Account protected: your PIN is now needed for operations (it stays unlocked for 30 seconds)', removed: 'Protection removed: account open again', askT: 'Protected account', ask: 'Enter {n}’s PIN to continue.', wrong: 'Wrong PIN.', wait: 'Too many attempts: try again in {s} seconds.',
+      unlock: 'Unlock', adm: 'Are you the admin? Unlock the account', admDone: '{n}’s account unlocked: protection removed', admCard: 'Protected accounts', admText: 'Accounts protected with a PIN by users: you can unlock them and bring them back to open.',
+      none: 'No protected accounts.', unlockBtn: 'Unlock', unlockAll: 'Unlock all', since: 'since {d}', back: 'Back'}
   };
   const apt = (k, o) => { let r = (AVP[lang === 'en' ? 'en' : 'it'] || AVP.it)[k] || AVP.it[k] || k; if (o) Object.keys(o).forEach(x => { r = r.replace('{' + x + '}', o[x]); }); return r; };
   const avHash = (id, pin) => { let h1 = 0xdeadbeef ^ 7, h2 = 0x41c6ce57 ^ 7; const q = 'kiosk-avpin:' + id + ':' + pin; for (let i = 0; i < q.length; i++) { const c = q.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); };
   const avFails = {};
-  async function avUnlock(id) { delete avFails[id]; const u = users.get(id); await db.doc('users/' + id).update({avPin: '', avPinTs: 0}); return u; }
-  function openAvPin(id) {
+  async function avUnlock(id) { delete avFails[id]; acClose(id); const u = users.get(id); await db.doc('users/' + id).update({avPin: '', avPinTs: 0}); return u; }
+  function openAvPin(id, onOk) {
     const u = users.get(id); if (!u) return;
     const sheet = openModal(
       '<h2 id="m-title">' + ICON.lock + esc(apt('askT')) + '</h2>' +
@@ -5832,7 +5867,7 @@ function buildSecPdf(JsPDF, d, T) {
       const w = Math.ceil((F.until - Date.now()) / 1000);
       if (w > 0) { err.textContent = apt('wait', {s: w}); err.hidden = false; input.value = ''; return; }
       const cur = users.get(id);
-      if (!cur || !cur.avPin || avHash(id, v) === cur.avPin) { F.n = 0; openAvatar(id); return; }
+      if (!cur || !cur.avPin || avHash(id, v) === cur.avPin) { F.n = 0; closeModal(); if (cur && cur.avPin) acOpenFor(id); (typeof onOk === 'function' ? onOk : () => openAvatar(id))(); return; }
       F.n++;
       if (F.n >= 5) { F.n = 0; F.until = Date.now() + 30000; err.textContent = apt('wait', {s: 30}); } else err.textContent = apt('wrong');
       err.hidden = false; input.value = ''; input.focus();
@@ -5856,6 +5891,98 @@ function buildSecPdf(JsPDF, d, T) {
     if (a === 'avpall') { Promise.all([...users.values()].filter(u => u.avPin).map(u => avUnlock(u.id))).then(() => toast(apt('removed'))).catch(handleErr); return true; }
     if (a && a.startsWith('avpun-')) { avUnlock(a.slice(6)).then(u => toast(apt('admDone', {n: u ? u.name : ''}))).catch(handleErr); return true; }
     return false;
+  }
+  /* ---------- Protezione account: scelta utente, PIN, spiegazione ---------- */
+  const AC = {
+    it: {nav: 'Protezione account', title: 'Protezione account', chipLock: 'Account protetto con PIN', chipOff: 'Account non protetto: clicca per proteggerlo', btn: 'Protezione', chipOpen: 'Sbloccato per 30 secondi',
+      intro: 'Proteggi il tuo account con un PIN di 4 cifre. È facoltativo: se non lo imposti, tutto funziona come prima.',
+      listH: 'Con la protezione attiva il PIN serve per:', list: ['registrare consumazioni', 'inserire credito (ricarica)', 'annullare l’ultima operazione', 'cambiare nome o filiale', 'modificare il tuo avatar'],
+      keep: 'Dopo aver inserito il PIN il tuo profilo resta sbloccato per 30 secondi, così puoi registrare più consumazioni di fila. Restano visibili a tutti il saldo e lo storico. Correzione del saldo e rimozione utente hanno già il PIN dell’admin. Se dimentichi il PIN, l’admin può sbloccare il tuo account.',
+      pick: 'Chi sei?', search: 'Cerca il tuo nome…', none: 'Nessun utente trovato.', hasPin: 'protetto', change: 'Cambia PIN', setNew: 'Attiva la protezione',
+      cur: 'PIN attuale', new1: 'Nuovo PIN (4 cifre)', new2: 'Ripeti il nuovo PIN', rem: 'Rimuovi protezione', back: 'Indietro', on: 'Protezione attiva', off: 'Non protetto',
+      fmt: 'Il PIN deve essere di 4 cifre.', mism: 'I due PIN non coincidono.', wrong: 'PIN errato.', wait: 'Troppi tentativi: riprova tra {s} secondi.',
+      saved: 'Protezione attivata per {n}', changed: 'PIN cambiato per {n}', removed: 'Protezione rimossa per {n}', open: 'sbloccato ora'},
+    en: {nav: 'Account protection', title: 'Account protection', chipLock: 'Account protected with a PIN', chipOff: 'Account not protected: click to protect it', btn: 'Protection', chipOpen: 'Unlocked for 1 minute',
+      intro: 'Protect your account with a 4-digit PIN. It is optional: if you do not set one, everything works as before.',
+      listH: 'With protection on, the PIN is needed to:', list: ['record purchases', 'add credit (top-up)', 'undo the last operation', 'change name or branch', 'edit your avatar'],
+      keep: 'After you enter the PIN your profile stays unlocked for 30 seconds, so you can record several purchases in a row. Balance and history stay visible to everyone. Balance correction and user removal already need the admin PIN. If you forget your PIN, the admin can unlock your account.',
+      pick: 'Who are you?', search: 'Search your name…', none: 'No user found.', hasPin: 'protected', change: 'Change PIN', setNew: 'Turn on protection',
+      cur: 'Current PIN', new1: 'New PIN (4 digits)', new2: 'Repeat new PIN', rem: 'Remove protection', back: 'Back', on: 'Protection on', off: 'Not protected',
+      fmt: 'The PIN must be 4 digits.', mism: 'The two PINs do not match.', wrong: 'Wrong PIN.', wait: 'Too many attempts: try again in {s} seconds.',
+      saved: 'Protection turned on for {n}', changed: 'PIN changed for {n}', removed: 'Protection removed for {n}', open: 'unlocked now'}
+  };
+  const act = (k, o) => { let r = (AC[lang === 'en' ? 'en' : 'it'] || AC.it)[k]; if (r == null) r = AC.it[k]; if (o && typeof r === 'string') Object.keys(o).forEach(x => { r = r.replace('{' + x + '}', o[x]); }); return r; };
+  function acNavPaint() { const b = document.getElementById('nav-acct'); if (!b) return; b.hidden = !ACCPIN; b.innerHTML = ICON.lock + esc(act('nav')); }
+  function acResHTML(q) {
+    const n = x => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(), k = n(q).trim();
+    const arr = [...users.values()].filter(u => u.name && (!k || n(u.name).includes(k))).sort((a, b) => a.name.localeCompare(b.name, 'it'));
+    if (!arr.length) return '<p class="ns-empty">' + esc(act('none')) + '</p>';
+    return arr.map(u => '<button type="button" class="ac-opt" data-acpick="' + esc(u.id) + '">' + faceHTML(u) + '<span class="ac-nm">' + esc(u.name) + '</span>' + (u.avPin ? '<span class="ac-tag">🔒 ' + esc(act('hasPin')) + '</span>' : '') + '</button>').join('');
+  }
+  function acIntroHTML() {
+    return '<p class="ns-intro">' + esc(act('intro')) + '</p><p class="ac-h">' + esc(act('listH')) + '</p><ul class="ac-list">' + act('list').map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="ac-keep">' + esc(act('keep')) + '</p>';
+  }
+  function openAcct(pickId) {
+    const sheet = openModal('', {doc: true, rerender: null});
+    let cur = pickId || '';
+    const pinInput = (id, ph) => '<input id="' + id + '" class="pin-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="' + esc(ph) + '" aria-label="' + esc(ph) + '">';
+    const draw = () => {
+      const u = cur && users.get(cur);
+      if (!u) {
+        sheet.innerHTML = '<div class="doc-head"><h2 id="m-title">' + ICON.lock + esc(act('title')) + '</h2></div>' + acIntroHTML() +
+          '<label class="ac-lab" for="ac-q">' + esc(act('pick')) + '</label><input id="ac-q" type="text" autocomplete="off" placeholder="' + esc(act('search')) + '"><div class="ac-res" id="ac-res">' + acResHTML('') + '</div>' +
+          '<div class="m-actions"><button class="btn" type="button" data-close>' + esc(t('close')) + '</button></div>';
+        const q = $('#ac-q', sheet); if (q) q.focus();
+        return;
+      }
+      const prot = !!u.avPin, free = acUnl[u.id] > Date.now();
+      sheet.innerHTML = '<div class="doc-head"><h2 id="m-title">' + ICON.lock + esc(act('title')) + '</h2></div>' +
+        '<p class="ac-who">' + faceHTML(u) + '<b>' + esc(u.name) + '</b><span class="ac-tag' + (prot ? ' on' : '') + '">' + (prot ? '🔒 ' + esc(act('on')) + (free ? ' · ' + esc(act('open')) : '') : esc(act('off'))) + '</span></p>' +
+        '<p class="ac-h">' + esc(act('listH')) + '</p><ul class="ac-list">' + act('list').map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="ac-keep">' + esc(act('keep')) + '</p>' +
+        '<form id="ac-form" novalidate class="ac-form">' + (prot && !free ? pinInput('ac-cur', act('cur')) : '') + '<div class="av-pinrow">' + pinInput('ac-n1', act('new1')) + pinInput('ac-n2', act('new2')) + '</div>' +
+        '<p class="err" id="ac-err" role="alert" hidden></p>' +
+        '<div class="m-actions"><button class="btn ghost" type="button" ' + (pickId ? 'data-close' : 'data-acback') + '>' + esc(pickId ? t('close') : act('back')) + '</button>' + (prot ? '<button class="btn ghost" type="button" data-acrem>' + esc(act('rem')) + '</button>' : '') + '<button class="btn primary" type="submit">' + esc(prot ? act('change') : act('setNew')) + '</button></div></form>';
+      const f = $(prot && !free ? '#ac-cur' : '#ac-n1', sheet); if (f) f.focus();
+    };
+    const say = m => { const e = $('#ac-err', sheet); if (e) { e.textContent = m; e.hidden = !m; } };
+    const checkCur = () => {
+      const u = users.get(cur); if (!u || !u.avPin || acUnl[cur] > Date.now()) return true;
+      const F = avFails[cur] || (avFails[cur] = {n: 0, until: 0}), w = Math.ceil((F.until - Date.now()) / 1000);
+      if (w > 0) { say(act('wait', {s: w})); return false; }
+      const v = ($('#ac-cur', sheet) || {}).value || '';
+      if (!/^\d{4}$/.test(v)) { say(act('fmt')); return false; }
+      if (avHash(cur, v) === u.avPin) { F.n = 0; return true; }
+      F.n++; if (F.n >= 5) { F.n = 0; F.until = Date.now() + 30000; say(act('wait', {s: 30})); } else say(act('wrong'));
+      const ci = $('#ac-cur', sheet); if (ci) { ci.value = ''; ci.focus(); }
+      return false;
+    };
+    sheet.addEventListener('input', e => {
+      const el = e.target;
+      if (el.id === 'ac-q') { const r = $('#ac-res', sheet); if (r) r.innerHTML = acResHTML(el.value); return; }
+      if (el.classList.contains('pin-in')) { el.value = el.value.replace(/\D/g, ''); say(''); if (el.value.length === 4) { const nx = el.id === 'ac-cur' ? $('#ac-n1', sheet) : el.id === 'ac-n1' ? $('#ac-n2', sheet) : null; if (nx) nx.focus(); } }
+    });
+    sheet.addEventListener('click', async e => {
+      const pk = e.target.closest('[data-acpick]'); if (pk) { cur = pk.dataset.acpick; draw(); return; }
+      if (e.target.closest('[data-acback]')) { cur = ''; draw(); return; }
+      if (e.target.closest('[data-acrem]')) {
+        if (!checkCur()) return;
+        try { const nm = (users.get(cur) || {}).name || ''; await db.doc('users/' + cur).update({avPin: '', avPinTs: 0}); acClose(cur); closeModal(); render(); toast(act('removed', {n: nm})); } catch (x) { handleErr(x); }
+      }
+    });
+    sheet.addEventListener('submit', async e => {
+      e.preventDefault();
+      const u = users.get(cur); if (!u) return;
+      if (!checkCur()) return;
+      const v1 = ($('#ac-n1', sheet) || {}).value || '', v2 = ($('#ac-n2', sheet) || {}).value || '';
+      if (!/^\d{4}$/.test(v1) || !/^\d{4}$/.test(v2)) { say(act('fmt')); return; }
+      if (v1 !== v2) { say(act('mism')); return; }
+      try {
+        const had = !!u.avPin;
+        await db.doc('users/' + cur).update({avPin: avHash(cur, v1), avPinTs: Date.now()});
+        acOpenFor(cur); closeModal(); toast(act(had ? 'changed' : 'saved', {n: u.name}));
+      } catch (x) { handleErr(x); }
+    });
+    draw();
   }
   function openAvatar(id) {
     const u = users.get(id);
@@ -5894,11 +6021,11 @@ function buildSecPdf(JsPDF, d, T) {
         const perr = m => { const x = $('#avp-err', pb); if (x) { x.textContent = m; x.hidden = !m; } };
         try {
           if (b.dataset.avp === 'cancel') { pOpen = false; pDraw(); return; }
-          if (b.dataset.avp === 'remove') { await db.doc('users/' + id).update({avPin: '', avPinTs: 0}); pOpen = false; pDraw(); toast(apt('removed')); return; }
+          if (b.dataset.avp === 'remove') { await db.doc('users/' + id).update({avPin: '', avPinTs: 0}); acClose(id); pOpen = false; pDraw(); toast(apt('removed')); render(); return; }
           const v1 = $('#avp-1', pb).value, v2 = $('#avp-2', pb).value;
           if (!/^\d{4}$/.test(v1) || !/^\d{4}$/.test(v2)) { perr(apt('fmt')); return; }
           if (v1 !== v2) { perr(apt('mism')); return; }
-          await db.doc('users/' + id).update({avPin: avHash(id, v1), avPinTs: Date.now()}); pOpen = false; pDraw(); toast(apt('saved'));
+          await db.doc('users/' + id).update({avPin: avHash(id, v1), avPinTs: Date.now()}); pOpen = false; pDraw(); toast(apt('saved')); acOpenFor(id);
         } catch (x) { handleErr(x); }
       });
     }
@@ -6528,6 +6655,7 @@ function buildSecPdf(JsPDF, d, T) {
   async function init() {
     if (BACHECA && location.hash === '#bkcam') { document.open(); document.write(bkPopHTML()); document.close(); return; }
     applyStatic();
+    if (typeof acNavPaint === 'function') acNavPaint();
     $('#count').textContent = t('loading');
     try {
       db = window.claude && window.claude.use ? await window.claude.use('db') : null;
